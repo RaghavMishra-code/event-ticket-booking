@@ -14,6 +14,12 @@ A full-stack event discovery and ticket booking application built with **Node.js
 
 ---
 
+## Preview
+
+![EventBook Live UI](D:\Internship\incubyte\PROJECTS\Event Ticket Booking\docs\screenshot.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technologies |
