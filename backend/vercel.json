@@ -1,9 +1,0 @@
-{
-  "version": 2,
-  "installCommand": "npm install --include=dev",
-  "buildCommand": "npx prisma generate --schema=prisma/schema.prod.prisma",
-  "outputDirectory": "public",
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api" }
-  ]
-}
