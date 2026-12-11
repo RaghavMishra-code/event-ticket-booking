@@ -151,7 +151,8 @@ describe('Authentication & Ticket Booking UI', () => {
     expect(await screen.findByRole('button', { name: /^log in$/i })).toBeInTheDocument();
 
     const bookingCalls = fetchSpy.mock.calls.filter(
-      ([url, init]) => String(url) === '/api/bookings' && init?.method === 'POST'
+      ([url, init]: [unknown, RequestInit?]) =>
+        String(url) === '/api/bookings' && init?.method === 'POST'
     );
     expect(bookingCalls).toHaveLength(0);
   });
@@ -183,7 +184,8 @@ describe('Authentication & Ticket Booking UI', () => {
     });
 
     const bookingCall = fetchSpy.mock.calls.find(
-      ([url, init]) => String(url) === '/api/bookings' && init?.method === 'POST'
+      ([url, init]: [unknown, RequestInit?]) =>
+        String(url) === '/api/bookings' && init?.method === 'POST'
     );
     expect(bookingCall).toBeDefined();
     expect((bookingCall?.[1]?.headers as Record<string, string>)?.Authorization).toBe(

@@ -119,7 +119,8 @@ describe('My Bookings & Admin Dashboard UI', () => {
     expect(screen.getByText(/confirmed/i)).toBeInTheDocument();
 
     const myBookingsCall = fetchSpy.mock.calls.find(
-      ([url, init]) => String(url) === '/api/bookings/me' && (init?.method ?? 'GET') === 'GET'
+      ([url, init]: [unknown, RequestInit?]) =>
+        String(url) === '/api/bookings/me' && (init?.method ?? 'GET') === 'GET'
     );
     expect(myBookingsCall).toBeDefined();
     expect((myBookingsCall?.[1]?.headers as Record<string, string>)?.Authorization).toBe(
@@ -152,7 +153,7 @@ describe('My Bookings & Admin Dashboard UI', () => {
     });
 
     const cancelCall = fetchSpy.mock.calls.find(
-      ([url, init]) =>
+      ([url, init]: [unknown, RequestInit?]) =>
         String(url) === '/api/bookings/bkg-1/cancel' && init?.method === 'PATCH'
     );
     expect(cancelCall).toBeDefined();
@@ -223,7 +224,8 @@ describe('My Bookings & Admin Dashboard UI', () => {
     expect(await screen.findByText(/event created/i)).toBeInTheDocument();
 
     const createCall = fetchSpy.mock.calls.find(
-      ([url, init]) => String(url) === '/api/events' && init?.method === 'POST'
+      ([url, init]: [unknown, RequestInit?]) =>
+        String(url) === '/api/events' && init?.method === 'POST'
     );
     expect(createCall).toBeDefined();
     expect((createCall?.[1]?.headers as Record<string, string>)?.Authorization).toBe(
