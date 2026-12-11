@@ -68,9 +68,10 @@ router.post(
       }
 
       res.status(201).json(result.booking);
-    } catch {
-      res.status(500).json({ message: 'Internal server error' });
-    }
+    } catch (err) {
+  console.error('POST /api/bookings error:', err);
+  res.status(500).json({ message: 'Internal server error' });
+}
   }
 );
 
